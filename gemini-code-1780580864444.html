@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>BCM Sports · Padel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bcm:#7B3F8C;--bcm-d:#5c2e6b;--bcm-l:#a467b5;--bcm-xl:#d4b0db;
+  --gold:#c9a84c;--gold-l:#e8c96a;--silver:#8a8fa0;--bronze:#a0622a;
+  --bg:#080608;--s1:#0f0b12;--s2:#161019;--s3:#1e1625;--s4:#261d30;
+  --border:rgba(123,63,140,0.18);--border2:rgba(123,63,140,0.35);
+  --text:#ede8f0;--text2:#8a7d94;--text3:#4a3d54;
+  --green:#2d9e6b;--red:#c0392b;--orange:#c07a28;
+  --r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.5;overflow-x:hidden}
+body{padding-bottom:72px}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:linear-gradient(180deg,rgba(15,11,18,0.98) 0%,rgba(15,11,18,0.95) 100%);
+  border-bottom:1px solid var(--border2);
+  padding:0 18px;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(20px);
+}
+.topbar-logo{display:flex;flex-direction:column;line-height:1}
+.topbar-bcm{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;letter-spacing:3px;
+  color:var(--bcm-l);
+}
+.topbar-bcm span{color:var(--text2);font-weight:400}
+.topbar-sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-top:1px}
+.org-btn{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(123,63,140,0.08);
+  border:1px solid var(--border2);
+  border-radius:20px;padding:6px 14px;
+  font-size:12px;font-weight:600;letter-spacing:.5px;
+  color:var(--text2);cursor:pointer;transition:.2s;
+  text-transform:uppercase;
+}
+.org-btn:hover{border-color:var(--bcm-l);color:var(--bcm-l)}
+.org-btn.active{background:linear-gradient(135deg,rgba(123,63,140,0.3),rgba(200,120,50,0.1));border-color:var(--gold);color:var(--gold-l)}
+.org-dot{width:7px;height:7px;border-radius:50%;background:var(--text3);transition:.2s}
+.org-btn.active .org-dot{background:var(--gold)}
+
+/* ── TABS ── */
+.tabs{
+  display:flex;background:var(--s1);
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;padding:14px 18px;
+  font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;
+  transition:.2s;white-space:nowrap;
+}
+.tab.active{color:var(--bcm-l);border-bottom-color:var(--bcm)}
+.tab-content{display:none;padding:18px 16px}
+.tab-content.active{display:block}
+
+/* ── BOTTOM NAV ── */
+.nav-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(8,6,8,0.96);
+  border-top:1px solid var(--border2);
+  backdrop-filter:blur(20px);
+  display:flex;z-index:100;
+}
+.nav-btn{
+  flex:1;padding:10px 4px 12px;background:none;border:none;
+  color:var(--text3);font-size:9px;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  transition:.2s;font-family:'DM Sans',sans-serif;
+}
+.nav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:.2s}
+.nav-btn.active{color:var(--bcm-l)}
+.nav-btn.active svg{stroke:var(--bcm-l);filter:drop-shadow(0 0 4px rgba(164,103,181,0.4))}
+
+/* ── CARDS ── */
+.card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px;margin-bottom:12px;
+  position:relative;overflow:hidden;
+}
+.card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(164,103,181,0.3) 50%,transparent 100%);
+}
+.card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:600;letter-spacing:1px;
+  color:var(--bcm-xl);margin-bottom:12px;
+}
+
+/* ── SECTION TITLE ── */
+.section-title{
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text3);margin:20px 0 10px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:var(--rs);
+  font-weight:600;font-size:13px;cursor:pointer;border:none;
+  transition:.15s;letter-spacing:.3px;font-family:'DM Sans',sans-serif;
+}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-primary{
+  background:linear-gradient(135deg,var(--bcm),var(--bcm-d));
+  color:#fff;box-shadow:0 2px 12px rgba(123,63,140,0.35);
+}
+.btn-primary:hover{box-shadow:0 4px 18px rgba(123,63,140,0.5)}
+.btn-gold{
+  background:linear-gradient(135deg,#a07828,var(--gold));
+  color:#1a1208;font-weight:700;
+  box-shadow:0 2px 12px rgba(201,168,76,0.3);
+}
+.btn-success{background:rgba(45,158,107,0.15);color:var(--green);border:1px solid rgba(45,158,107,0.3)}
+.btn-danger{background:rgba(192,57,43,0.1);color:var(--red);border:1px solid rgba(192,57,43,0.25)}
+.btn-outline{
+  background:transparent;border:1px solid var(--border2);color:var(--text2);
+}
+.btn-outline:hover{border-color:var(--bcm-l);color:var(--bcm-l)}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-xs{padding:5px 10px;font-size:11px}
+.btn-block{width:100%;margin-bottom:8px}
+
+/* ── FORMS ── */
+label{display:block;font-size:10px;font-weight:700;color:var(--text3);margin-bottom:5px;letter-spacing:1px;text-transform:uppercase}
+input,select{
+  width:100%;background:var(--s2);border:1px solid var(--border);
+  border-radius:var(--rs);padding:11px 13px;color:var(--text);
+  font-size:14px;font-family:'DM Sans',sans-serif;transition:.2s;
+  -webkit-appearance:none;
+}
+input:focus,select:focus{outline:none;border-color:var(--bcm-l);background:var(--s3)}
+.form-group{margin-bottom:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── SCORE INPUT ── */
+.score-input{
+  width:64px!important;text-align:center;
+  font-size:24px!important;font-weight:700!important;
+  padding:10px 6px!important;
+  border:1.5px solid var(--border2)!important;
+  color:var(--gold-l)!important;background:var(--s3)!important;
+}
+.score-input:focus{border-color:var(--bcm-l)!important;color:var(--text)!important}
+
+/* ── MATCH CARD ── */
+.match-card{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:var(--rs);padding:13px 14px;margin-bottom:8px;
+  transition:.2s;
+}
+.match-card.validated{border-color:rgba(45,158,107,0.35);background:rgba(45,158,107,0.04)}
+.match-teams{font-weight:600;font-size:14px;margin-bottom:8px;color:var(--text);line-height:1.4}
+.match-vs{color:var(--text3);font-size:11px;font-weight:400}
+.match-score-display{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;color:var(--gold-l);letter-spacing:3px;
+}
+.validated-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--green);background:rgba(45,158,107,0.1);
+  padding:3px 9px;border-radius:20px;border:1px solid rgba(45,158,107,0.25);
+}
+
+/* ── POOL ── */
+.pool-block{border:1px solid var(--border);border-radius:var(--r);margin-bottom:16px;overflow:hidden}
+.pool-header{
+  background:linear-gradient(135deg,var(--bcm-d),rgba(123,63,140,0.7));
+  padding:10px 16px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;font-weight:700;letter-spacing:2px;color:#fff;
+  text-transform:uppercase;
+}
+.pool-table{width:100%;border-collapse:collapse;font-size:12px}
+.pool-table th{
+  background:var(--s2);padding:8px 10px;text-align:center;
+  font-size:10px;font-weight:700;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.8px;
+}
+.pool-table td{padding:9px 10px;text-align:center;border-top:1px solid var(--border)}
+.pool-table .team-name{text-align:left;font-weight:600;font-size:13px}
+.pool-table tr.qualifies td{background:rgba(123,63,140,0.07)}
+.pool-table tr.qualifies .team-name::after{
+  content:'Q';margin-left:6px;
+  font-size:9px;font-weight:700;color:var(--bcm-l);
+  background:rgba(123,63,140,0.2);padding:1px 5px;border-radius:3px;
+}
+
+/* ── BRACKET ── */
+.bracket-container{overflow-x:auto;padding:6px 0 12px}
+.bracket{display:flex;gap:0;min-width:560px}
+.bracket-round{display:flex;flex-direction:column;justify-content:space-around;min-width:155px}
+.bracket-round-title{
+  text-align:center;
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--bcm-l);padding:8px 0 12px;
+}
+.bracket-match{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:6px;margin:5px 8px;padding:8px 10px;
+  font-size:12px;cursor:pointer;transition:.2s;
+}
+.bracket-match:hover{border-color:var(--bcm-l)}
+.bracket-match.validated{border-color:rgba(45,158,107,0.4)}
+.bracket-match.active-round{border-color:var(--bcm);box-shadow:0 0 10px rgba(123,63,140,0.2)}
+.bracket-team{padding:3px 0;display:flex;justify-content:space-between;align-items:center}
+.bracket-team.winner{font-weight:700;color:var(--gold-l)}
+.bracket-team.loser{color:var(--text3)}
+.bracket-score{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:700;color:var(--gold);
+}
+.bracket-tbd{color:var(--text3);font-style:italic;font-size:11px}
+
+/* ── PHASE BANNER ── */
+.phase-banner{
+  background:linear-gradient(135deg,rgba(123,63,140,0.12),rgba(123,63,140,0.04));
+  border:1px solid var(--border2);border-radius:var(--rs);
+  padding:13px 15px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.phase-label{font-size:13px;font-weight:700;color:var(--text)}
+.phase-count{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* ── PROGRESS ── */
+.progress-bar{background:var(--s3);border-radius:99px;height:3px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--bcm-d),var(--bcm-l));border-radius:99px;transition:.4s}
+
+/* ── TEAM TAG ── */
+.team-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:20px;padding:5px 12px;font-size:12px;margin:3px;
+}
+.team-tag button{background:none;border:none;color:var(--text3);cursor:pointer;font-size:13px;line-height:1;padding:0}
+.team-tag button:hover{color:var(--red)}
+
+/* ── RANKING ── */
+.rank-item{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;
+  background:var(--s2);border-radius:var(--rs);margin-bottom:8px;
+  border:1px solid var(--border);
+}
+.rank-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;width:34px;text-align:center;
+}
+.rank-1 .rank-num{color:var(--gold)}
+.rank-2 .rank-num{color:var(--silver)}
+.rank-3 .rank-num{color:var(--bronze)}
+.rank-name{flex:1;font-weight:600;font-size:13px}
+.rank-meta{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* ── TOURNOI ITEM ── */
+.tournament-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:var(--rs);padding:14px;margin-bottom:8px;cursor:pointer;transition:.2s;
+}
+.tournament-item:hover{border-color:var(--bcm-l);background:var(--s3)}
+.t-name{font-weight:700;font-size:14px}
+.t-meta{font-size:11px;color:var(--text2);margin-top:3px}
+.t-status{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
+.t-status.active{background:rgba(123,63,140,0.15);color:var(--bcm-l)}
+.t-status.finished{background:rgba(201,168,76,0.12);color:var(--gold)}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:200;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--s1);border:1px solid var(--border2);
+  border-radius:16px 16px 0 0;
+  padding:22px 18px 36px;width:100%;max-width:520px;
+  max-height:90vh;overflow-y:auto;
+  box-shadow:0 -8px 40px rgba(123,63,140,0.2);
+  animation:slideUp .22s ease;
+}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:700;letter-spacing:1px;
+  color:var(--bcm-xl);margin-bottom:18px;
+}
+.modal-close{float:right;background:none;border:none;color:var(--text2);font-size:18px;cursor:pointer;padding:0;margin-top:-3px}
+.modal-close:hover{color:var(--text)}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:82px;left:50%;transform:translateX(-50%);
+  background:var(--s3);border:1px solid var(--border2);
+  border-radius:var(--rs);padding:10px 22px;
+  font-size:13px;font-weight:600;z-index:300;
+  pointer-events:none;opacity:0;transition:.25s;white-space:nowrap;
+  backdrop-filter:blur(10px);
+}
+.toast.show{opacity:1}
+.toast.success{border-color:rgba(45,158,107,0.5);color:var(--green)}
+.toast.error{border-color:rgba(192,57,43,0.5);color:var(--red)}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:48px 20px;color:var(--text2)}
+.empty-icon{font-size:2.5rem;margin-bottom:12px}
+.empty p{font-size:13px;line-height:1.7}
+
+/* ── PILL ── */
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
+.pill-purple{background:rgba(123,63,140,0.2);color:var(--bcm-l)}
+.pill-green{background:rgba(45,158,107,0.15);color:var(--green)}
+.pill-gold{background:rgba(201,168,76,0.12);color:var(--gold)}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,rgba(92,46,107,0.5) 0%,rgba(30,22,37,0.8) 60%,var(--bg) 100%);
+  padding:28px 18px 24px;margin:-18px -16px 18px;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.hero-eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--bcm-l);margin-bottom:8px}
+.hero h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;letter-spacing:1px;color:#fff;margin-bottom:5px;line-height:1.15}
+.hero p{font-size:12px;color:rgba(255,255,255,0.45);letter-spacing:.5px}
+.hero-line{width:40px;height:2px;background:linear-gradient(90deg,var(--bcm),transparent);margin-bottom:14px;border-radius:1px}
+
+/* ── STATS GRID ── */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.stat-card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:var(--rs);padding:13px 10px;text-align:center;
+}
+.stat-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:700;color:var(--bcm-l);line-height:1;
+}
+.stat-lbl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-top:4px}
+
+/* ── WINNER SCREEN ── */
+.winner-screen{
+  text-align:center;padding:32px 16px;
+  background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(123,63,140,0.05));
+  border:1px solid rgba(201,168,76,0.2);border-radius:var(--r);margin-bottom:12px;
+}
+.winner-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--gold-l);letter-spacing:2px;margin:8px 0 4px}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:14px 0}
+
+/* ── RESPONSIVE ── */
+@media(min-width:600px){
+  .tab-content{max-width:620px;margin:0 auto}
+  body{padding-bottom:0}
+  .nav-bar{display:none}
+  .tabs{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="topbar-bcm">BCM <span>Sports</span></div>
+    <div class="topbar-sub">Padel · Compétitions</div>
+  </div>
+  <button class="org-btn" id="orgBtn" onclick="toggleOrgMode()">
+    <div class="org-dot" id="orgDot"></div>
+    <span id="orgLabel">Organisateur</span>
+  </button>
+</div>
+
+<div class="tabs" id="tabBar">
+  <div class="tab active" onclick="switchTab('accueil')">Accueil</div>
+  <div class="tab" onclick="switchTab('poules')">Poules</div>
+  <div class="tab" onclick="switchTab('finale')">Phase Finale</div>
+  <div class="tab" onclick="switchTab('classement')">Classement</div>
+  <div class="tab" onclick="switchTab('historique')">Historique</div>
+</div>
+
+<div id="tab-accueil" class="tab-content active"></div>
+<div id="tab-poules" class="tab-content"></div>
+<div id="tab-finale" class="tab-content"></div>
+<div id="tab-classement" class="tab-content"></div>
+<div id="tab-historique" class="tab-content"></div>
+
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="switchTab('accueil')">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Accueil
+  </button>
+  <button class="nav-btn" onclick="switchTab('poules')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Poules
+  </button>
+  <button class="nav-btn" onclick="switchTab('finale')">
+    <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+    Finale
+  </button>
+  <button class="nav-btn" onclick="switchTab('classement')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+    Top
+  </button>
+  <button class="nav-btn" onclick="switchTab('historique')">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Archives
+  </button>
+</nav>
+
+<!-- MODAL ORG -->
+<div class="modal-overlay" id="orgModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('orgModal')">✕</button>
+    <div class="modal-title">Mode Organisateur</div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6">Entrez votre code pour accéder à la gestion du tournoi — saisie des scores, gestion des équipes, avancement des phases.</p>
+    <div class="form-group">
+      <label>Code secret</label>
+      <input type="password" id="orgCodeInput" placeholder="•••••••" onkeydown="if(event.key==='Enter')checkOrgCode()">
+    </div>
+    <button class="btn btn-primary btn-block" onclick="checkOrgCode()">Accéder au mode organisateur</button>
+  </div>
+</div>
+
+<!-- MODAL CRÉER TOURNOI -->
+<div class="modal-overlay" id="createModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('createModal')">✕</button>
+    <div class="modal-title">Nouveau Tournoi</div>
+    <div class="form-group"><label>Nom du tournoi *</label><input id="cName" placeholder="Ex : BCM Open Printemps 2025"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Date</label><input type="date" id="cDate"></div>
+      <div class="form-group"><label>Lieu</label><input id="cLieu" placeholder="Club BCM"></div>
+    </div>
+    <div class="divider"></div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:12px">Format & Logique Tableau</div>
+    
+    <div class="form-group">
+      <label>Début de la phase finale (Conseillé)</label>
+      <select id="cBracketStart">
+        <option value="auto" selected>1/8ème si possible (Sinon Quarts automatiques)</option>
+        <option value="16">Toujours débuter en 1/8ème (16 équipes)</option>
+        <option value="8">Toujours débuter en Quarts (8 équipes)</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group"><label>Max équipes</label><input type="number" id="cMaxTeams" value="32" min="4" max="128"></div>
+      <div class="form-group"><label>Équipes / poule</label>
+        <select id="cPoolSize"><option value="3">3 équipes</option><option value="4" selected>4 équipes</option><option value="5">5 équipes</option><option value="6">6 équipes</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Qualifiés / poule</label>
+        <select id="cQualified"><option value="1">1 équipe</option><option value="2" selected>2 équipes</option><option value="3">3 équipes</option></select>
+      </div>
+      <div class="form-group"><label>Format score</label>
+        <select id="cFormat"><option value="sets" selected>Sets (2-1)</option><option value="games">Jeux (6-4…)</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Best of</label>
+        <select id="cBestOf"><option value="1">Best of 1</option><option value="3" selected>Best of 3</option><option value="5">Best of 5</option></select>
+      </div>
+      <div class="form-group"><label>Code organisateur *</label><input type="password" id="cCode" placeholder="Choisissez un code"></div>
+    </div>
+    <button class="btn btn-primary btn-block" style="margin-top:6px" onclick="createTournament()">Créer le tournoi</button>
+  </div>
+</div>
+
+<!-- MODAL SCORE -->
+<div class="modal-overlay" id="scoreModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('scoreModal')">✕</button>
+    <div class="modal-title" id="scoreModalTitle">Score du match</div>
+    <div id="scoreModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL REPECHAGE -->
+<div class="modal-overlay" id="repechageModal">
+  <div class="modal">
+    <div class="modal-title">Compléter le Tableau</div>
+    <p id="repechageText" style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6"></p>
+    <div class="form-group">
+      <label>Sélectionner l'équipe à qualifier</label>
+      <select id="repechageSelect"></select>
+    </div>
+    <button class="btn btn-gold btn-block" onclick="submitRepechage()">Valider et générer la Phase Finale</button>
+  </div>
+</div>
+
+<!-- MODAL INSCRIPTION -->
+<div class="modal-overlay" id="joinModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('joinModal')">✕</button>
+    <div class="modal-title">Inscrire une équipe</div>
+    <div class="form-group"><label>Joueur 1 (prénom nom)</label><input id="jP1" placeholder="Ex : Thomas Martin"></div>
+    <div class="form-group"><label>Joueur 2 (prénom nom)</label><input id="jP2" placeholder="Ex : Lucas Dupont"></div>
+    <div class="form-group"><label>Email (optionnel)</label><input type="email" id="jEmail" placeholder="contact@email.com"></div>
+    <button class="btn btn-primary btn-block" onclick="registerTeam()">Inscrire l'équipe</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let state={tournaments:[],currentId:null,orgMode:false,orgSessionKey:null};
+let pendingBracketData = null;
+
+function save(){localStorage.setItem('bcm_v2',JSON.stringify(state))}
+function load(){
+  const r=localStorage.getItem('bcm_v2');
+  if(r){try{const s=JSON.parse(r);state.tournaments=s.tournaments||[];state.currentId=s.currentId||null;
+    if(s.orgSessionKey){const t=currentTournament();if(t&&s.orgSessionKey===t.orgCode){state.orgMode=true;state.orgSessionKey=s.orgSessionKey}}
+  }catch(e){}}
+}
+function currentTournament(){return state.tournaments.find(t=>t.id===state.currentId)||null}
+
+function switchTab(name){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  const tabs=['accueil','poules','finale','classement','historique'];
+  const idx=tabs.indexOf(name);
+  if(idx>=0){document.querySelectorAll('.tab')[idx].classList.add('active');document.querySelectorAll('.nav-btn')[idx].classList.add('active')}
+  render(name);
+}
+
+function toggleOrgMode(){
+  if(state.orgMode){state.orgMode=false;state.orgSessionKey=null;save();updateOrgBtn();toast('Mode organisateur désactivé','success');render('accueil')}
+  else{if(!currentTournament()){toast('Aucun tournoi actif','error');return}openModal('orgModal')}
+}
+function checkOrgCode(){
+  const t=currentTournament();const val=document.getElementById('orgCodeInput').value;
+  if(t&&val===t.orgCode){state.orgMode=true;state.orgSessionKey=val;save();closeModal('orgModal');updateOrgBtn();toast('Mode organisateur activé','success');document.getElementById('orgCodeInput').value='';render('accueil')}
+  else toast('Code incorrect','error');
+}
+function updateOrgBtn(){
+  const btn=document.getElementById('orgBtn');
+  document.getElementById('orgLabel').textContent=state.orgMode?'Actif':'Organisateur';
+  btn.className='org-btn'+(state.orgMode?' active':'');
+}
+
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')})});
+
+function toast(msg,type='success'){const el=document.getElementById('toast');el.textContent=msg;el.className='toast show '+type;setTimeout(()=>el.className='toast',2800)}
+
+function createTournament(){
+  const name=document.getElementById('cName').value.trim();
+  const code=document.getElementById('cCode').value.trim();
+  if(!name){toast('Donnez un nom au tournoi','error');return}
+  if(!code){toast('Choisissez un code organisateur','error');return}
+  const t={id:Date.now().toString(),name,date:document.getElementById('cDate').value,lieu:document.getElementById('cLieu').value,orgCode:code,bracketStart:document.getElementById('cBracketStart').value,maxTeams:parseInt(document.getElementById('cMaxTeams').value),poolSize:parseInt(document.getElementById('cPoolSize').value),qualified:parseInt(document.getElementById('cQualified').value),format:document.getElementById('cFormat').value,bestOf:parseInt(document.getElementById('cBestOf').value),teams:[],pools:[],poolMatches:[],bracket:[],consolante:[],phase:'registration',bracketPhase:null,consolantePhase:null,winner:null,winnerConsolante:null,createdAt:new Date().toISOString()};
+  state.tournaments.push(t);state.currentId=t.id;state.orgMode=true;state.orgSessionKey=code;save();closeModal('createModal');updateOrgBtn();toast('Tournoi créé !','success');render('accueil');
+}
+
+function registerTeam(){
+  const t=currentTournament();if(!t)return;
+  const p1=document.getElementById('jP1').value.trim();const p2=document.getElementById('jP2').value.trim();
+  if(!p1||!p2){toast('Remplissez les deux noms','error');return}
+  if(t.teams.length>=t.maxTeams){toast('Tournoi complet','error');return}
+  t.teams.push({id:Date.now().toString(),name:p1+' / '+p2,email:document.getElementById('jEmail').value});
+  document.getElementById('jP1').value='';document.getElementById('jP2').value='';document.getElementById('jEmail').value='';
+  save();closeModal('joinModal');toast('Équipe inscrite !','success');render('accueil');
+}
+
+function generatePools(){
+  const t=currentTournament();if(t.teams.length<4){toast('Minimum 4 équipes','error');return}
+  const shuffled=[...t.teams].sort(()=>Math.random()-.5);
+  const pools=[];let i=0;
+  while(i<shuffled.length){let size=t.poolSize;const rem=shuffled.length-i;if(rem<t.poolSize&&rem>0)size=rem;pools.push({id:pools.length,teams:shuffled.slice(i,i+size)});i+=size}
+  if(pools.length>1&&pools[pools.length-1].teams.length<2){const last=pools.pop();pools[pools.length-1].teams.push(...last.teams)}
+  t.pools=pools;t.poolMatches=[];
+  pools.forEach((pool,pi)=>{const teams=pool.teams;for(let a=0;a<teams.length;a++)for(let b=a+1;b<teams.length;b++)t.poolMatches.push({id:`p${pi}_${a}_${b}`,pool:pi,t1:teams[a].id,t2:teams[b].id,score:null,validated:false})});
+  t.phase='pools';save();toast('Poules générées !','success');switchTab('poules');
+}
+
+function poolStandings(pool,matches){
+  const standings=pool.teams.map(team=>({id:team.id,name:team.name,pts:0,w:0,d:0,l:0,sw:0,sl:0}));
+  matches.forEach(m=>{
+    if(!m.validated||!m.score)return;
+    const a=standings.find(s=>s.id===m.t1);const b=standings.find(s=>s.id===m.t2);if(!a||!b)return;
+    const[s1,s2]=m.score;a.sw+=s1;a.sl+=s2;b.sw+=s2;b.sl+=s1;
+    if(s1>s2){a.pts+=3;a.w++;b.l++}else if(s2>s1){b.pts+=3;b.w++;a.l++}else{a.pts++;b.pts++;a.d++;b.d++}
+  });
+  return standings.sort((a,b)=>b.pts-a.pts||(b.sw-b.sl)-(a.sw-a.sl));
+}
+
+function closePools(){
+  const t=currentTournament();
+  if(!t.poolMatches.every(m=>m.validated))if(!confirm('Certains matchs ne sont pas validés. Continuer quand même ?'))return;
+  
+  let qualified=[];
+  let eliminated=[];
+  
+  t.pools.forEach(pool=>{
+    const pMatches=t.poolMatches.filter(m=>m.pool===pool.id);
+    const standings=poolStandings(pool,pMatches);
+    qualified.push(...standings.slice(0,t.qualified));
+    eliminated.push(...standings.slice(t.qualified));
+  });
+
+  if(!qualified.length){toast('Aucune équipe qualifiée !','error');return}
+
+  // Choix de la taille de tableau cible selon la configuration choisie
+  let targetSize = 8; // Par défaut : Quarts de finale (8 équipes)
+  const config = t.bracketStart || 'auto';
+
+  if (config === '16') {
+    targetSize = 16;
+  } else if (config === '8') {
+    targetSize = 8;
+  } else {
+    // Mode intelligent 'auto' : On tente le 1/8ème (16) si on a plus de 8 qualifiés, sinon Quarts (8)
+    if (qualified.length > 8) {
+      targetSize = 16;
+    } else {
+      targetSize = 8;
+    }
+    // Sécurité au cas où le volume de qualifiés dépasse les prévisions standards
+    while (targetSize < qualified.length) {
+      targetSize *= 2;
+    }
+  }
+
+  const missingTeams = targetSize - qualified.length;
+
+  // Si le tableau est trop grand et qu'il y a un besoin de repêchage mineur (1 ou 2 places manquantes maximum)
+  if (missingTeams > 0 && missingTeams <= 2 && eliminated.length > 0) {
+    eliminated.sort((a,b)=>b.pts-a.pts||(b.sw-b.sl)-(a.sw-a.sl));
+    pendingBracketData = { qualified, eliminated, targetSize };
+    
+    const select = document.getElementById('repechageSelect');
+    select.innerHTML = eliminated.map(e => `<option value="${e.id}">${e.name} (Goal-average: ${(e.sw-e.sl)})</option>`).join('');
+    document.getElementById('repechageText').textContent = `La structure optimale requiert ${targetSize} équipes. Il y a ${qualified.length} qualifiés directs. Veuillez repêcher la meilleure équipe non-qualifiée pour garantir un tableau premium :`;
+    openModal('repechageModal');
+  } else {
+    buildFinalPhases(qualified, eliminated, targetSize);
+  }
+}
+
+function submitRepechage() {
+  const teamId = document.getElementById('repechageSelect').value;
+  if(!teamId) return;
+  
+  const data = pendingBracketData;
+  const index = data.eliminated.findIndex(e => e.id === teamId);
+  if(index !== -1) {
+    const repTeam = data.eliminated.splice(index, 1)[0];
+    data.qualified.push(repTeam);
+  }
+  
+  closeModal('repechageModal');
+  buildFinalPhases(data.qualified, data.eliminated, data.targetSize);
+}
+
+function buildFinalPhases(qualified, eliminated, targetSize) {
+  const t = currentTournament();
+  const rounds = [];
+  const r1 = [];
+  const numMatches = targetSize / 2;
+
+  // Tri de base pour placer les têtes de séries de façon homogène
+  for(let i=0; i<numMatches; i++){
+    const t1 = qualified[i] || null;
+    const t2 = qualified[targetSize - 1 - i] || null; 
+    
+    let match = {id:`r0_m${i}`, round:0, matchIdx:i, t1:t1?t1.id:null, t2:t2?t2.id:null, score:null, validated:false, isBye:false};
+    
+    if(match.t1 && !match.t2) {
+      match.validated = true;
+      match.score = [1, 0];
+      match.isBye = true;
+    }
+    r1.push(match);
+  }
+  rounds.push(r1);
+
+  let prevSize = r1.length, roundIdx = 1;
+  while(prevSize > 1){
+    const r = [];
+    for(let i=0; i<prevSize/2; i++) {
+      r.push({id:`r${roundIdx}_m${i}`, round:roundIdx, matchIdx:i, t1:null, t2:null, score:null, validated:false});
+    }
+    rounds.push(r);
+    prevSize = r.length;
+    roundIdx++;
+  }
+  t.bracket = rounds;
+  t.bracketPhase = 0;
+
+  r1.forEach((m, i) => {
+    if(m.isBye) advanceWinner(t.bracket, 0, i, m.t1);
+  });
+
+  // Consolante
+  if(eliminated.length >= 2) {
+    let cSize = 4;
+    while(cSize < eliminated.length) cSize *= 2;
+    const cRounds = [];
+    const cr1 = [];
+    for(let i=0; i<cSize/2; i++) {
+      const t1 = eliminated[i*2] || null;
+      const t2 = eliminated[i*2+1] || null;
+      let m = {id:`c0_m${i}`, round:0, matchIdx:i, t1:t1?t1.id:null, t2:t2?t2.id:null, score:null, validated:false, isBye:false};
+      if(m.t1 && !m.t2) { m.validated = true; m.score = [1,0]; m.isBye = true; }
+      cr1.push(m);
+    }
+    cRounds.push(cr1);
+    let cpSize = cr1.length, cRoundIdx = 1;
+    while(cpSize > 1) {
+      const r = [];
+      for(let i=0; i<cpSize/2; i++) r.push({id:`c${cRoundIdx}_m${i}`, round:cRoundIdx, matchIdx:i, t1:null, t2:null, score:null, validated:false});
+      cRounds.push(r);
+      cpSize = r.length;
+      cRoundIdx++;
+    }
+    t.consolante = cRounds;
+    t.consolantePhase = 0;
+    cr1.forEach((m, i) => { if(m.isBye) advanceWinner(t.consolante, 0, i, m.t1); });
+  }
+
+  t.phase = 'bracket';
+  save();
+  toast(`Phase finale générée (${targetSize} équipes) !`,'success');
+  switchTab('finale');
+}
+
+function advanceWinner(rounds,roundIdx,matchIdx,winnerId){
+  if(roundIdx+1>=rounds.length) return;
+  const next=rounds[roundIdx+1][Math.floor(matchIdx/2)]; if(!next)return;
+  if(matchIdx%2===0) next.t1=winnerId; else next.t2=winnerId;
+}
+
+function getPhaseLabel(roundIdx,totalRounds){
+  const fromEnd=totalRounds-1-roundIdx;
+  if(fromEnd===0)return'Finale';if(fromEnd===1)return'Demi-finales';if(fromEnd===2)return'Quarts de finale';if(fromEnd===3)return'1/8 de finale';return`Tour ${roundIdx+1}`;
+}
+
+function closeRound(){
+  const t=currentTournament();
+  const rounds=t.bracket;
+  const current=t.bracketPhase;
+  const currentMatches=rounds[current];
+  
+  if(!currentMatches.every(m=>m.validated||(!m.t1&&!m.t2))) if(!confirm('Certains matchs ne sont pas validés. Continuer ?'))return;
+  
+  currentMatches.forEach((match,i)=>{
+    if(match.validated && match.score){
+      const[s1,s2]=match.score;
+      const winner=s1>s2?match.t1:match.t2;
+      if(winner) advanceWinner(rounds,current,i,winner);
+    }
+  });
+
+  if(t.consolante && t.consolante[t.consolantePhase]) {
+    t.consolante[t.consolantePhase].forEach((match, i) => {
+      if(match.validated && match.score) {
+        const[s1,s2]=match.score;
+        const winner=s1>s2?match.t1:match.t2;
+        if(winner) advanceWinner(t.consolante, t.consolantePhase, i, winner);
+      }
+    });
+    if(t.consolantePhase + 1 < t.consolante.length) t.consolantePhase++;
+    else {
+      const finC = t.consolante[t.consolante.length-1][0];
+      if(finC && finC.validated && finC.score) t.winnerConsolante = finC.score[0] > finC.score[1] ? finC.t1 : finC.t2;
+    }
+  }
+
+  const nextPhase=current+1;
+  if(nextPhase>=rounds.length){
+    const fin=rounds[rounds.length-1][0];
+    if(fin&&fin.validated&&fin.score){
+      const[s1,s2]=fin.score;
+      t.winner=s1>s2?fin.t1:fin.t2;
+    }
+    t.phase='finished';
+    save();
+    toast('Tournoi terminé ! 🏆','success');
+    switchTab('classement');
+  } else {
+    t.bracketPhase=nextPhase;
+    save();
+    toast(getPhaseLabel(nextPhase,rounds.length)+' — c\'est parti !','success');
+    render('finale');
+  }
+}
+
+function closeTournament(){if(!confirm('Clôturer ce tournoi ?'))return;currentTournament().phase='finished';save();toast('Tournoi clôturé','success');render('accueil')}
+
+function openScoreModal(matchId,source){
+  const t=currentTournament(); let match;
+  if(source==='pool') match=t.poolMatches.find(m=>m.id===matchId);
+  else if(source==='bracket') match=t.bracket.flat().find(m=>m.id===matchId);
+  else match=t.consolante.flat().find(m=>m.id===matchId);
+  
+  if(!match)return;
+  const team=id=>t.teams.find(tm=>tm.id===id);
+  const t1Obj=team(match.t1),t2Obj=team(match.t2);
+  const n1=t1Obj?t1Obj.name:'Exempt',n2=t2Obj?t2Obj.name:'Exempt';
+  
+  if(match.isBye) { toast('Cette équipe est exempte pour ce tour.','success'); return; }
+
+  document.getElementById('scoreModalTitle').textContent='Gestion du match';
+  const bestOf=t.bestOf,toWin=Math.ceil(bestOf/2),format=t.format;
+  let body=`<div style="margin-bottom:14px;font-size:12px;color:var(--text2);font-weight:600;letter-spacing:.5px;text-transform:uppercase">Best of ${bestOf} — Victoire à ${toWin} set(s)</div>`;
+  
+  if(format==='sets'){
+    const cur=match.score||[0,0];
+    body+=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+      <div style="flex:1;text-align:center"><div style="font-size:11px;color:var(--text2);margin-bottom:8px;font-weight:600">${n1}</div><input type="number" id="sm_s1" min="0" max="${bestOf}" value="${cur[0]}" class="score-input"></div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--text3);font-weight:700">—</div>
+      <div style="flex:1;text-align:center"><div style="font-size:11px;color:var(--text2);margin-bottom:8px;font-weight:600">${n2}</div><input type="number" id="sm_s2" min="0" max="${bestOf}" value="${cur[1]}" class="score-input"></div>
+    </div>`;
+  }else{
+    let sHtml='';const cur=match.scoreDetail||[];
+    for(let s=0;s<bestOf;s++){const v1=cur[s]?cur[s][0]:'',v2=cur[s]?cur[s][1]:'';
+      sHtml+=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:10px 12px;background:var(--s2);border-radius:var(--rs)">
+        <span style="font-size:11px;color:var(--text2);font-weight:700;letter-spacing:.5px;text-transform:uppercase;width:40px">Set ${s+1}</span>
+        <input type="number" id="sm_g${s}_1" min="0" max="7" value="${v1}" placeholder="0" class="score-input">
+        <span style="font-size:18px;color:var(--text3);font-family:'Cormorant Garamond',serif">—</span>
+        <input type="number" id="sm_g${s}_2" min="0" max="7" value="${v2}" placeholder="0" class="score-input">
+      </div>`}
+    body+=sHtml;
+  }
+  body+=`<button class="btn btn-success btn-block" onclick="validateScore('${matchId}','${source}')">Valider le score</button>`;
+  if(match.validated) body+=`<button class="btn btn-outline btn-block" style="margin-top:6px" onclick="invalidateScore('${matchId}','${source}')">Modifier ce score</button>`;
+  document.getElementById('scoreModalBody').innerHTML=body;openModal('scoreModal');
+}
+
+function validateScore(matchId,source){
+  const t=currentTournament(); let match;
+  if(source==='pool') match=t.poolMatches.find(m=>m.id===matchId);
+  else if(source==='bracket') match=t.bracket.flat().find(m=>m.id===matchId);
+  else match=t.consolante.flat().find(m=>m.id===matchId);
+  
+  if(!match)return;
+  const format=t.format;let score;
+  if(format==='sets'){
+    const rawS1=document.getElementById('sm_s1').value,rawS2=document.getElementById('sm_s2').value;
+    const s1=rawS1===''?0:parseInt(rawS1),s2=rawS2===''?0:parseInt(rawS2);
+    if(isNaN(s1)||isNaN(s2)){toast('Entrez un score valide','error');return}
+    if(s1===s2){toast('Pas de match nul — un gagnant doit exister','error');return}
+    score=[s1,s2];
+  }else{
+    const bestOf=t.bestOf;const sets=[];let w1=0,w2=0;
+    for(let s=0;s<bestOf;s++){const r1=document.getElementById(`sm_g${s}_1`).value,r2=document.getElementById(`sm_g${s}_2`).value;if(r1===''&&r2==='')continue;const g1=r1===''?0:parseInt(r1),g2=r2===''?0:parseInt(r2);if(isNaN(g1)||isNaN(g2))continue;sets.push([g1,g2]);if(g1>g2)w1++;else if(g2>g1)w2++}
+    if(w1===0&&w2===0){toast('Entrez au moins un set','error');return}
+    if(w1===w2){toast('Pas de match nul — un gagnant doit exister','error');return}
+    score=[w1,w2];match.scoreDetail=sets;
+  }
+  match.score=score;match.validated=true;save();closeModal('scoreModal');toast('Score validé ✓','success');render(source==='pool'?'poules':'finale');
+}
+
+function invalidateScore(matchId,source){
+  const t=currentTournament();let match;let targetArray = source === 'bracket' ? t.bracket : t.consolante;
+  if(source==='pool'){
+    match=t.poolMatches.find(m=>m.id===matchId);if(match)match.validated=false;
+  }else{
+    let rI=-1,mI=-1;for(let r=0;r<targetArray.length;r++){const mi=targetArray[r].findIndex(m=>m.id===matchId);if(mi!==-1){rI=r;mI=mi;match=targetArray[r][mi];break}}
+    if(match){
+      match.validated=false;let cr=rI,cm=mI;
+      while(cr+1<targetArray.length){
+        const nr=cr+1,nm=Math.floor(cm/2),nx=targetArray[nr][nm];if(!nx)break;
+        if(cm%2===0)nx.t1=null;else nx.t2=null;
+        nx.validated=false;nx.score=null;if(nx.scoreDetail)nx.scoreDetail=[];cr=nr;cm=nm;
+      }
+    }
+  }
+  closeModal('scoreModal');save();render(source==='pool'?'poules':'finale');
+}
+
+function removeTeam(id){const t=currentTournament();if(!t||t.phase!=='registration')return;t.teams=t.teams.filter(tm=>tm.id!==id);save();render('accueil')}
+function newTournamentPrompt(){if(confirm('Créer un nouveau tournoi ? Le tournoi actuel sera conservé dans l\'historique.')){state.currentId=null;state.orgMode=false;state.orgSessionKey=null;save();updateOrgBtn();openModal('createModal')}}
+function loadTournament(id){state.currentId=id;state.orgMode=false;state.orgSessionKey=null;save();updateOrgBtn();toast('Tournoi chargé','success');switchTab('accueil')}
+
+function shortenName(name){if(name.length<=18)return name;return name.split(' / ').map(p=>p.split(' ').map((w,i)=>i===0?w[0]+'.':w).join(' ')).join(' / ')}
+
+// ── RENDERS ──
+function renderAccueil(){
+  const t=currentTournament();let html='';
+  if(!t){
+    html=`<div style="text-align:center;padding:52px 16px 32px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:var(--bcm-l);letter-spacing:4px;line-height:1">BCM</div>
+      <div style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--text3);margin:8px 0 32px">Sports · Padel</div>
+      <button class="btn btn-primary" style="padding:13px 32px;font-size:14px" onclick="openModal('createModal')">Créer un tournoi</button>
+    </div>`;
+  }else{
+    const phaseLabel={registration:'Inscriptions',pools:'Phase de poules',bracket:'Phase finale',finished:'Terminé'}[t.phase];
+    const statusColor={registration:'var(--bcm-l)',pools:'var(--bcm-l)',bracket:'var(--gold)',finished:'var(--green)'}[t.phase];
+    html=`<div class="hero">
+      <div class="hero-eyebrow">BCM Sports · Padel Tour</div>
+      <div class="hero-line"></div>
+      <h2>${t.name}</h2>
+      <p>${[t.date,t.lieu].filter(Boolean).join(' · ')||'Tournoi de padel'}</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-val">${t.teams.length}</div><div class="stat-lbl">Équipes</div></div>
+      <div class="stat-card"><div class="stat-val">${t.pools.length||0}</div><div class="stat-lbl">Poules</div></div>
+      <div class="stat-card"><div class="stat-val" style="font-size:14px;color:${statusColor};margin-top:6px">${phaseLabel}</div><div class="stat-lbl">Phase</div></div>
+    </div>`;
+    if(t.phase==='registration'){
+      const pct=Math.round((t.teams.length/t.maxTeams)*100);
+      html+=`<div class="card"><div class="card-title">Inscriptions</div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--text2)">Places remplies</span><span style="font-weight:700">${t.teams.length} / ${t.maxTeams}</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:4px">${t.teams.map(tm=>`<div class="team-tag">${tm.name}${state.orgMode?`<button onclick="removeTeam('${tm.id}')">✕</button>`:''}</div>`).join('')}</div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          ${state.orgMode?`<button class="btn btn-outline btn-sm" onclick="openModal('joinModal')">+ Inscrire une équipe</button>${t.teams.length>=4?`<button class="btn btn-primary btn-sm" onclick="generatePools()">Générer les poules →</button>`:''}`:`<button class="btn btn-primary btn-block" onclick="openModal('joinModal')">S'inscrire au tournoi</button>`}
+        </div></div>`;
+    }
+    if(t.phase==='pools'&&state.orgMode){const done=t.poolMatches.filter(m=>m.validated).length,total=t.poolMatches.length;
+      html+=`<div class="phase-banner"><div><div class="phase-label">Phase de poules</div><div class="phase-count">${done} / ${total} matchs validés</div></div>${done>=total?`<button class="btn btn-gold btn-sm" onclick="closePools()">Clôturer les poules →</button>`:`<button class="btn btn-outline btn-sm" onclick="closePools()">Forcer la clôture</button>`}</div>`;}
+    if(t.phase==='bracket'){const rounds=t.bracket,current=t.bracketPhase,label=getPhaseLabel(current,rounds.length),done=rounds[current].filter(m=>m.validated).length;
+      html+=`<div class="phase-banner"><div><div class="phase-label">${label}</div><div class="phase-count">${done} / ${rounds[current].length} matchs validés</div></div>${state.orgMode?(done>=rounds[current].length?`<button class="btn btn-gold btn-sm" onclick="closeRound()">${current+1>=rounds.length?'Terminer':'Suite →'}</button>`:`<button class="btn btn-outline btn-sm" onclick="closeRound()">Forcer la suite</button>`):''}</div>`;}
+    if(t.phase==='finished'){const w=t.winner?t.teams.find(tm=>tm.id===t.winner):null;
+      html+=`<div class="winner-screen"><div style="font-size:3rem;margin-bottom:8px">🏆</div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:8px">Vainqueur</div><div class="winner-name">${w?w.name:'Tournoi terminé'}</div></div>`;}
+    if(state.orgMode&&t.phase!=='finished')html+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn btn-outline btn-sm" onclick="closeTournament()" style="color:var(--red);border-color:rgba(192,57,43,0.35)">Clôturer le tournoi</button><button class="btn btn-outline btn-sm" onclick="newTournamentPrompt()">+ Nouveau tournoi</button></div>`;
+  }
+  document.getElementById('tab-accueil').innerHTML=html;
+}
+
+function renderPoules(){
+  const t=currentTournament();
+  if(!t||t.phase==='registration'){document.getElementById('tab-poules').innerHTML=`<div class="empty"><div class="empty-icon">📊</div><p>Les poules apparaîtront une fois les inscriptions clôturées.</p></div>`;return}
+  let html='';
+  t.pools.forEach((pool,pi)=>{
+    const pMatches=t.poolMatches.filter(m=>m.pool===pi),standings=poolStandings(pool,pMatches);
+    html+=`<div class="pool-block"><div class="pool-header">Poule ${String.fromCharCode(65+pi)}</div>
+      <table class="pool-table"><thead><tr><th style="text-align:left;padding-left:14px">Équipe</th><th>Pts</th><th>V</th><th>D</th><th>Sets</th></tr></thead><tbody>
+      ${standings.map((s,i)=>`<tr class="${i<t.qualified?'qualifies':''}"><td class="team-name" style="padding-left:14px">${s.name}</td><td style="font-weight:700;color:var(--bcm-l)">${s.pts}</td><td>${s.w}</td><td>${s.l}</td><td style="font-size:11px;color:var(--text2)">${s.sw}/${s.sl}</td></tr>`).join('')}
+      </tbody></table>
+      <div style="padding:10px 10px">${pMatches.map(m=>{const tm1=t.teams.find(tm=>tm.id===m.t1),tm2=t.teams.find(tm=>tm.id===m.t2);if(!tm1||!tm2)return'';
+        const scoreStr=m.validated&&m.score?`<span class="match-score-display">${m.score[0]} — ${m.score[1]}</span>`:`<span style="color:var(--text3);font-size:12px">À jouer</span>`;
+        return`<div class="match-card ${m.validated?'validated':''}"><div class="match-teams">${tm1.name} <span class="match-vs">vs</span> ${tm2.name}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            ${scoreStr}
+            <div style="display:flex;gap:6px;align-items:center">
+              ${m.validated?`<span class="validated-badge">Validé</span>`:''}
+              ${state.orgMode?`<button class="btn btn-sm ${m.validated?'btn-outline':'btn-primary'}" onclick="openScoreModal('${m.id}','pool')">${m.validated?'Modifier':'Score'}</button>`:''}
+            </div></div></div>`}).join('')}</div></div>`;
+  });
+  document.getElementById('tab-poules').innerHTML=html;
+}
+
+function renderBracketTree(rounds, currentPhase, isConsolante = false) {
+  let source = isConsolante ? 'consolante' : 'bracket';
+  let html = `<div class="bracket-container"><div class="bracket">`;
+  const t = currentTournament();
+  
+  rounds.forEach((rnd, ri) => {
+    const label = getPhaseLabel(ri, rounds.length);
+    html += `<div class="bracket-round"><div class="bracket-round-title">${label}</div>`;
+    rnd.forEach(m => {
+      const tm1 = t.teams.find(tm => tm.id === m.t1), tm2 = t.teams.find(tm => tm.id === m.t2);
+      const n1 = m.isBye ? (tm1?shortenName(tm1.name):'...') : (tm1 ? shortenName(tm1.name) : '...');
+      const n2 = m.isBye ? 'Exempt' : (tm2 ? shortenName(tm2.name) : '...');
+      
+      const winner = m.validated && m.score ? (m.score[0] > m.score[1] ? m.t1 : m.t2) : null;
+      const cls = m.validated ? 'validated' : (ri === currentPhase ? 'active-round' : '');
+      const canClick = state.orgMode && ri === currentPhase && !m.isBye;
+      
+      html += `<div class="bracket-match ${cls}" ${canClick ? `onclick="openScoreModal('${m.id}','${source}')"` : ''}>
+        <div class="bracket-team ${m.validated && winner === m.t1 ? 'winner' : (m.validated && !m.isBye ? 'loser' : '')}">${n1}${m.validated && m.score && !m.isBye ? `<span class="bracket-score">${m.score[0]}</span>` : ''}</div>
+        <div class="bracket-team ${m.validated && winner === m.t2 ? 'winner' : (m.validated && !m.isBye ? 'loser' : '')}">${n2}${m.validated && m.score && !m.isBye ? `<span class="bracket-score">${m.score[1]}</span>` : ''}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div></div>`;
+  return html;
+}
+
+function renderFinale(){
+  const t=currentTournament();
+  if(!t||(t.phase!=='bracket'&&t.phase!=='finished')){document.getElementById('tab-finale').innerHTML=`<div class="empty"><div class="empty-icon">🏆</div><p>La phase finale sera disponible après la clôture des poules.</p></div>`;return}
+  
+  let html = '';
+  if(t.phase==='bracket'){
+    const label=getPhaseLabel(t.bracketPhase, t.bracket.length), currentMatches=t.bracket[t.bracketPhase], done=currentMatches.filter(m=>m.validated).length;
+    html+=`<div class="phase-banner"><div><div class="phase-label">Tableau Principal - ${label}</div><div class="phase-count">${done}/${currentMatches.length} matchs validés</div></div>
+      ${state.orgMode?`<button class="btn btn-gold btn-sm" onclick="closeRound()">${done>=currentMatches.length?(t.bracketPhase+1>=t.bracket.length?'Terminer 🏆':'Tour suivant →'):'Forcer la suite'}</button>`:''}</div>`;
+  }
+  
+  html += `<div class="section-title">Tableau Principal</div>`;
+  html += renderBracketTree(t.bracket, t.bracketPhase, false);
+
+  if(t.consolante && t.consolante.length > 0) {
+    html += `<div class="section-title" style="margin-top:30px;">Tableau Consolante</div>`;
+    html += renderBracketTree(t.consolante, t.consolantePhase, true);
+  }
+  
+  document.getElementById('tab-finale').innerHTML=html;
+}
+
+function renderClassement(){
+  const t=currentTournament();
+  if(!t||t.phase==='registration'){document.getElementById('tab-classement').innerHTML=`<div class="empty"><div class="empty-icon">🥇</div><p>Le classement sera disponible à la fin du tournoi.</p></div>`;return}
+  let html='';
+  if(t.winner){const w=t.teams.find(tm=>tm.id===t.winner);if(w)html+=`<div class="winner-screen"><div style="font-size:3rem">🏆</div><div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin:8px 0 4px">Champion du Tournoi</div><div class="winner-name">${w.name}</div></div>`}
+  if(t.winnerConsolante){const w=t.teams.find(tm=>tm.id===t.winnerConsolante);if(w)html+=`<div class="winner-screen" style="background:linear-gradient(135deg,rgba(138,143,160,0.1),rgba(123,63,140,0.05));border-color:rgba(138,143,160,0.2)"><div style="font-size:2rem">🥈</div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin:4px 0">Vainqueur Consolante</div><div class="winner-name" style="color:var(--text);font-size:22px;">${w.name}</div></div>`}
+  document.getElementById('tab-classement').innerHTML=html;
+}
+
+function renderHistorique(){
+  let html=`<div class="section-title">Tous les tournois</div>`;
+  if(!state.tournaments.length){html+=`<div class="empty"><div class="empty-icon">📁</div><p>Aucun tournoi créé pour l'instant.</p></div>`;document.getElementById('tab-historique').innerHTML=html;return}
+  state.tournaments.slice().reverse().forEach(t=>{
+    const isActive=t.id===state.currentId;
+    const phaseLabel={registration:'Inscriptions',pools:'Poules',bracket:'Phase finale',finished:'Terminé'}[t.phase];
+    html+=`<div class="tournament-item" onclick="loadTournament('${t.id}')">
+      <div><div class="t-name">${t.name}${isActive?` <span style="color:var(--bcm-l);font-size:11px">(actif)</span>`:''}</div>
+      <div class="t-meta">${t.date||'Date ?'} · ${t.teams.length} équipes${t.lieu?' · '+t.lieu:''}</div></div>
+      <span class="t-status ${t.phase==='finished'?'finished':'active'}">${phaseLabel}</span>
+    </div>`;
+  });
+  html+=`<div style="margin-top:16px"><button class="btn btn-primary btn-sm" onclick="openModal('createModal')">+ Nouveau tournoi</button></div>`;
+  document.getElementById('tab-historique').innerHTML=html;
+}
+
+function render(tab){const map={accueil:renderAccueil,poules:renderPoules,finale:renderFinale,classement:renderClassement,historique:renderHistorique};if(map[tab])map[tab]()}
+
+load();updateOrgBtn();render('accueil');
+</script>
+</body>
+</html>
